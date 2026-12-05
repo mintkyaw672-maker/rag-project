@@ -1,0 +1,1 @@
+This wordcount.py is about counting the number of words in paragraph and looping out most common words.

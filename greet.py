@@ -1,0 +1,8 @@
+name=input("What is your name? ")
+print("Hello, " + name + "!")
+print(len(name))
+age=input("How old are you? ")
+print(f"You are {age} years old.")
+robot=input("What is your favorite robot? ")
+food=input("What is your favorite food? ")
+print(f"Your favorite robot is {robot} and your favorite food is {food}.")
