@@ -1,0 +1,1 @@
+I have learnt that the model only scores based on the characters matching, not the logical sense behind.
