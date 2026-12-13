@@ -1,12 +1,16 @@
 from sentence_transformers import SentenceTransformer, util
 from chunker import chunk_text
+CHUNK_SIZE = 500
+OVERLAP = 100
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+MODEL_NAME = "all-mpnet-base-v2"
+model = SentenceTransformer(MODEL_NAME)
 
-with open("note.txt", encoding="utf-8") as f:
+with open("data/scandal_in_bohemia.txt", encoding="utf-8") as f:
     text = f.read()
+    text = " ".join(text.split())
 
-chunks = chunk_text(text, 200, 40)
+chunks = chunk_text(text, CHUNK_SIZE, OVERLAP)
 chunk_embeddings = model.encode(chunks)
 
 
@@ -18,5 +22,13 @@ def retrieve(question, top_k=3):
 
 
 if __name__ == "__main__":
-    for i, chunk, score in retrieve("Who is the CEO of Nvidia?"):
-        print(f"Chunk {i + 1} ({score:.3f}): {chunk}\n")
+    questions = [
+        "Who is the masked visitor who asks Holmes for help?",
+        "Where does Irene Adler live?",
+        "Where the photograph is hidden?"
+    ]
+        
+    for question in questions:
+        print(f"Question: {question}")
+        for i, chunk, score in retrieve(question):
+            print(f"Chunk {i + 1} ({score:.3f}): {chunk}\n")
